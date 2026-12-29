@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cutebooth ★ Y2K Photo Studio</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap');
+
+:root {
+  --pink: #ff85c2;
+  --blue: #9be7ff;
+  --purple: #d9b6ff;
+  --ink: #743b70;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Nunito', sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, #fff 0 2px, transparent 3px),
+    linear-gradient(135deg, #ffd5ec, #e8d7ff, #c9f2ff);
+  background-size: 34px 34px, auto;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 7%;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: 900;
+  color: #f45eaa;
+  text-shadow: 2px 2px white, 4px 4px #c2a3ff;
+  letter-spacing: -1px;
+}
+
+.tag {
+  background: white;
+  padding: 8px 15px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 900;
+  box-shadow: 0 4px 12px #b98acb44;
+}
+
+main {
+  max-width: 850px;
+  padding: 20px;
+  margin: auto;
+}
+
+.intro {
+  text-align: center;
+  margin: 25px 0;
+}
+
+h1 {
+  font-size: clamp(38px, 8vw, 65px);
+  line-height: 1;
+  margin: 12px 0;
+  color: #ed5da9;
+  text-shadow: 3px 3px white, 5px 5px #b89aff;
+}
+
+.intro p { font-weight: 800; }
+
+.card {
+  background: #ffffffd9;
+  border: 3px solid white;
+  border-radius: 27px;
+  padding: 25px;
+  box-shadow: 0 12px 35px #ad7bba33;
+  margin-bottom: 25px;
+}
+
+.camera {
+  background: #30253c;
+  border: 7px solid white;
+  border-radius: 20px;
+  aspect-ratio: 4 / 3;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scaleX(-1);
+  display: none;
+}
+
+#placeholder {
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+#placeholder .camera-icon { font-size: 65px; }
+
+#countdown {
+  position: absolute;
+  color: white;
+  font-size: 100px;
+  font-weight: 900;
+  text-shadow: 0 0 20px #ff7fc5;
+  display: none;
+  z-index: 3;
+}
+
+button, select {
+  border: 0;
+  border-radius: 30px;
+  padding: 13px 21px;
+  font-family: inherit;
+  font-weight: 900;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+button {
+  background: linear-gradient(135deg, #ff83bd, #bd9aff);
+  color: white;
+  box-shadow: 0 5px 0 #c46dba;
+  transition: transform .15s;
+}
+
+button:hover { transform: translateY(-2px); }
+button:active { transform: translateY(2px); }
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.secondary {
+  background: white;
+  color: #ba65b1;
+  border: 2px solid #f2b5e2;
+  box-shadow: none;
+}
+
+.controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+h2 {
+  color: #e66cb0;
+  font-size: 21px;
+  margin: 0 0 14px;
+}
+
+.settings {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.setting {
+  background: #fff6fc;
+  padding: 15px;
+  border-radius: 17px;
+}
+
+.setting label {
+  display: block;
+  font-size: 13px;
+  font-weight: 900;
+  margin-bottom: 8px;
+}
+
+select {
+  width: 100%;
+  background: white;
+  color: var(--ink);
+  border: 2px solid #f5c7e8;
+}
+
+input[type=color] {
+  width: 100%;
+  height: 43px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+#result {
+  display: none;
+  text-align: center;
+}
+
+#strip {
+  width: min(100%, 340px);
+  height: auto;
+  border-radius: 7px;
+  border: 8px solid white;
+  box-shadow: 0 10px 30px #9c69a966;
+  background: white;
+}
+
+.hint {
+  font-size: 12px;
+  text-align: center;
+  opacity: .7;
+  margin-top: 15px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  font-weight: 900;
+  font-size: 13px;
+  color: #bd70ae;
+}
+
+@media(max-width: 550px) {
+  .settings { grid-template-columns: 1fr; }
+  .card { padding: 15px; }
+  header { padding: 17px 5%; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">♡ CUTЕBOOTH ★</div>
+  <div class="tag">Y2K PHOTO STUDIO 💿</div>
+</header>
+
+<main>
+
+<section class="intro">
+  <div>✧･ﾟ: *✧･ﾟ:* ✧･ﾟ: *✧</div>
+  <h1>Say Cheese!</h1>
+  <p>Your little corner of the internet for cute memories ♡</p>
+</section>
+
+<section class="card">
+
+  <h2>📸 Your photobooth</h2>
+
+  <div class="camera">
+    <div id="placeholder">
+      <div class="camera-icon">📷</div>
+      <h2 style="color:white">Ready for your close-up?</h2>
+      <p>Click START CAMERA to begin!</p>
+    </div>
+
+    <video id="video" autoplay playsinline></video>
+    <div id="countdown"></div>
+  </div>
+
+  <div class="controls">
+    <button id="startBtn">START CAMERA ♡</button>
+    <button id="shootBtn" disabled>TAKE 4 PHOTOS ✨</button>
+    <button id="stopBtn" class="secondary" disabled>STOP CAMERA</button>
+  </div>
+
+  <p class="hint" id="status">Your camera will ask for permission first.</p>
+
+</section>
+
+<section class="card">
+  <h2>🎀 Customize your photos</h2>
+
+  <div class="settings">
+
+    <div class="setting">
+      <label for="filter">PHOTO FILTER</label>
+      <select id="filter">
+        <option value="none">Original ✨</option>
+        <option value="grayscale(1)">Black & White 🖤</option>
+        <option value="sepia(.65)">Vintage 📼</option>
+        <option value="saturate(1.8)">Y2K Pop 💗</option>
+        <option value="brightness(1.15) saturate(.8)">Dreamy ☁️</option>
+        <option value="contrast(1.3) saturate(.7)">Retro Flash 📸</option>
+      </select>
+    </div>
+
+    <div class="setting">
+      <label for="color">PHOTO STRIP COLOR</label>
+      <input type="color" id="color" value="#ffb9df">
+    </div>
+
+  </div>
+</section>
+
+<section class="card" id="result">
+  <h2>💖 Your photo strip is ready!</h2>
+  <canvas id="strip"></canvas>
+
+  <div class="controls">
+    <button id="downloadBtn">DOWNLOAD PNG ↓</button>
+    <button id="retakeBtn" class="secondary">RETAKE PHOTOS ↻</button>
+  </div>
+
+  <p class="hint">A little memory made with love ♡</p>
+</section>
+
+</main>
+
+<footer>
+  MADE WITH ♡ AND A LITTLE BIT OF GLITTER<br>
+  CUTЕBOOTH © 2026
+</footer>
+
+<script>
+const video = document.getElementById('video');
+const placeholder = document.getElementById('placeholder');
+const countdown = document.getElementById('countdown');
+const startBtn = document.getElementById('startBtn');
+const shootBtn = document.getElementById('shootBtn');
+const stopBtn = document.getElementById('stopBtn');
+const statusText = document.getElementById('status');
+const filter = document.getElementById('filter');
+const color = document.getElementById('color');
+const result = document.getElementById('result');
+const strip = document.getElementById('strip');
+const ctx = strip.getContext('2d');
+
+let stream = null;
+let photos = [];
+let busy = false;
+
+function sleep(ms) {
+  return new Promise(resolve => setTimeout(resolve, ms));
+}
+
+async function startCamera() {
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({
+      video: {
+        facingMode: 'user',
+        width: { ideal: 1280 },
+        height: { ideal: 960 }
+      },
+      audio: false
+    });
+
+    video.srcObject = stream;
+    await video.play();
+
+    video.style.display = 'block';
+    placeholder.style.display = 'none';
+
+    startBtn.disabled = true;
+    shootBtn.disabled = false;
+    stopBtn.disabled = false;
+
+    statusText.textContent = 'Camera ready! Strike a pose ♡';
+  } catch (error) {
+    statusText.textContent =
+      'Camera access failed. Please allow camera permission and try again.';
+  }
+}
+
+function stopCamera() {
+  if (stream) {
+    stream.getTracks().forEach(track => track.stop());
+    stream = null;
+  }
+
+  video.srcObject = null;
+  video.style.display = 'none';
+  placeholder.style.display = 'block';
+
+  startBtn.disabled = false;
+  shootBtn.disabled = true;
+  stopBtn.disabled = true;
+
+  statusText.textContent = 'Camera stopped. See you again! ♡';
+}
+
+function getFilter() {
+  return filter.value;
+}
+
+filter.addEventListener('change', () => {
+  video.style.filter = getFilter();
+});
+
+async function takeCountdown() {
+  for (let n = 3; n >= 1; n--) {
+    countdown.textContent = n;
+    countdown.style.display = 'block';
+    await sleep(1000);
+  }
+
+  countdown.textContent = '♡';
+  await sleep(300);
+  countdown.style.display = 'none';
+}
+
+function capturePhoto() {
+  const canvas = document.createElement('canvas');
+  const width = video.videoWidth;
+  const height = video.videoHeight;
+
+  canvas.width = width;
+  canvas.height = height;
+
+  const c = canvas.getContext('2d');
+
+  c.save();
+  c.translate(width, 0);
+  c.scale(-1, 1);
+
+  c.filter = getFilter();
+  c.drawImage(video, 0, 0, width, height);
+  c.restore();
+
+  return canvas;
+}
+
+async function takePhotos() {
+  if (busy || !stream) return;
+
+  busy = true;
+  photos = [];
+
+  shootBtn.disabled = true;
+  startBtn.disabled = true;
+  result.style.display = 'none';
+
+  try {
+    for (let i = 0; i < 4; i++) {
+      statusText.textContent =
+        `Getting photo ${i + 1} of 4... Pose! 💗`;
+
+      await takeCountdown();
+
+      if (!stream) throw new Error('Camera stopped');
+
+      photos.push(capturePhoto());
+
+      statusText.textContent =
+        `Photo ${i + 1}/4 captured! ✨`;
+
+      await sleep(500);
+    }
+
+    createStrip();
+    result.style.display = 'block';
+    statusText.textContent = 'Your photostrip is ready! 💿';
+
+    result.scrollIntoView({
+      behavior: 'smooth',
+      block: 'center'
+    });
+
+  } catch (error) {
+    statusText.textContent =
+      'Photo session stopped. Start the camera again if needed.';
+  } finally {
+    countdown.style.display = 'none';
+    busy = false;
+    shootBtn.disabled = !stream;
+    startBtn.disabled = !!stream;
+  }
+}
+
+function createStrip() {
+  const width = 600;
+  const photoHeight = 450;
+  const margin = 30;
+  const gap = 18;
+  const footerHeight = 105;
+
+  const height =
+    margin * 2 +
+    photoHeight * 4 +
+    gap * 3 +
+    footerHeight;
+
+  strip.width = width;
+  strip.height = height;
+
+  ctx.fillStyle = color.value;
+  ctx.fillRect(0, 0, width, height);
+
+  photos.forEach((photo, index) => {
+    const x = margin;
+    const y = margin + index * (photoHeight + gap);
+
+    const ratio = Math.max(
+      width - margin * 2,
+      photoHeight
+    );
+
+    const scale = Math.max(
+      (width - margin * 2) / photo.width,
+      photoHeight / photo.height
+    );
+
+    const sw = (width - margin * 2) / scale;
+    const sh = photoHeight / scale;
+    const sx = (photo.width - sw) / 2;
+    const sy = (photo.height - sh) / 2;
+
+    ctx.fillStyle = 'white';
+    ctx.fillRect(x - 5, y - 5,
+      width - margin * 2 + 10, photoHeight + 10);
+
+    ctx.drawImage(
+      photo,
+      sx, sy, sw, sh,
+      x, y, width - margin * 2, photoHeight
+    );
+  });
+
+  ctx.textAlign = 'center';
+  ctx.fillStyle = '#743b70';
+  ctx.font = '900 35px Nunito, sans-serif';
+  ctx.fillText('CUTЕBOOTH ★', width / 2, height - 55);
+
+  ctx.font = '700 20px Nunito, sans-serif';
+  ctx.fillText('made with love ♡', width / 2, height - 23);
+}
+
+startBtn.addEventListener('click', startCamera);
+shootBtn.addEventListener('click', takePhotos);
+stopBtn.addEventListener('click', stopCamera);
+
+color.addEventListener('input', () => {
+  if (photos.length === 4) createStrip();
+});
+
+document.getElementById('downloadBtn').addEventListener('click', () => {
+  const link = document.createElement('a');
+  link.download = 'cutebooth-photo-strip.png';
+  link.href = strip.toDataURL('image/png');
+  link.click();
+});
+
+document.getElementById('retakeBtn').addEventListener('click', () => {
+  result.style.display = 'none';
+  photos = [];
+  statusText.textContent = 'Ready for another round? ♡';
+
+  if (stream) {
+    shootBtn.disabled = false;
+  } else {
+    startBtn.disabled = false;
+  }
+});
+</script>
+
+</body>
+</html>
